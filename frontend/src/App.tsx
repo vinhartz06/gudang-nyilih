@@ -11,7 +11,9 @@ import { showToast } from './utils/alert';
 
 export default function App() {
   const [user, setUser] = useState<User | null>(() => getStoredUser());
-  const [activeTab, setActiveTab] = useState<NavTab>('catalog');
+  const [activeTab, setActiveTab] = useState<NavTab>(() =>
+    getStoredUser()?.role === 'admin' ? 'admin' : 'catalog'
+  );
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [refreshSignal, setRefreshSignal] = useState(0);
@@ -59,7 +61,14 @@ export default function App() {
   }
 
   if (!user) {
-    return <AuthPage onSuccess={(loggedInUser) => setUser(loggedInUser)} />;
+    return (
+      <AuthPage
+        onSuccess={(loggedInUser) => {
+          setUser(loggedInUser);
+          setActiveTab(loggedInUser.role === 'admin' ? 'admin' : 'catalog');
+        }}
+      />
+    );
   }
 
   const totalCartUnits = cart.reduce((sum, entry) => sum + entry.quantity, 0);
@@ -68,9 +77,13 @@ export default function App() {
     <div className="min-h-screen bg-canvas text-ink">
       <Navbar
         user={user}
-        activeTab={activeTab}
+        activeTab={user.role === 'admin' ? 'admin' : activeTab}
         onChangeTab={(tab) => {
-          if (tab === 'admin' && user.role !== 'admin') return;
+          if (user.role === 'admin') {
+            setActiveTab('admin');
+            return;
+          }
+          if (tab === 'admin') return;
           setActiveTab(tab);
         }}
         cartCount={totalCartUnits}
@@ -79,34 +92,38 @@ export default function App() {
       />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        {activeTab === 'catalog' && (
-          <CatalogPage
-            cart={cart}
-            onAddToCart={handleAddToCart}
-            onOpenCart={() => setIsCartOpen(true)}
-            refreshSignal={refreshSignal}
-          />
-        )}
-
-        {activeTab === 'my-loans' && <MyLoansPage refreshSignal={refreshSignal} />}
-
-        {activeTab === 'admin' && user.role === 'admin' && (
+        {user.role === 'admin' ? (
           <AdminDashboard onDataChanged={triggerRefresh} />
+        ) : (
+          <>
+            {activeTab === 'catalog' && (
+              <CatalogPage
+                cart={cart}
+                onAddToCart={handleAddToCart}
+                onOpenCart={() => setIsCartOpen(true)}
+                refreshSignal={refreshSignal}
+              />
+            )}
+
+            {activeTab === 'my-loans' && <MyLoansPage refreshSignal={refreshSignal} />}
+          </>
         )}
       </main>
 
-      <LoanCartModal
-        isOpen={isCartOpen}
-        cart={cart}
-        onClose={() => setIsCartOpen(false)}
-        onUpdateQty={handleUpdateQty}
-        onRemoveItem={handleRemoveFromCart}
-        onClearCart={() => setCart([])}
-        onSubmitted={() => {
-          triggerRefresh();
-          setActiveTab('my-loans');
-        }}
-      />
+      {user.role === 'member' && (
+        <LoanCartModal
+          isOpen={isCartOpen}
+          cart={cart}
+          onClose={() => setIsCartOpen(false)}
+          onUpdateQty={handleUpdateQty}
+          onRemoveItem={handleRemoveFromCart}
+          onClearCart={() => setCart([])}
+          onSubmitted={() => {
+            triggerRefresh();
+            setActiveTab('my-loans');
+          }}
+        />
+      )}
     </div>
   );
 }

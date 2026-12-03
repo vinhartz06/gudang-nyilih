@@ -41,25 +41,27 @@ export default function Navbar({
         </div>
 
         <nav className="flex flex-wrap items-center gap-2" aria-label="Navigasi utama">
-          <button
-            type="button"
-            onClick={() => onChangeTab('catalog')}
-            className={navBtnClass(activeTab === 'catalog')}
-          >
-            <Package className="w-4 h-4" />
-            <span>Katalog Barang</span>
-          </button>
+          {user.role === 'member' ? (
+            <>
+              <button
+                type="button"
+                onClick={() => onChangeTab('catalog')}
+                className={navBtnClass(activeTab === 'catalog')}
+              >
+                <Package className="w-4 h-4" />
+                <span>Katalog Barang</span>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => onChangeTab('my-loans')}
-            className={navBtnClass(activeTab === 'my-loans')}
-          >
-            <ClipboardList className="w-4 h-4" />
-            <span>Pinjaman Saya</span>
-          </button>
-
-          {user.role === 'admin' && (
+              <button
+                type="button"
+                onClick={() => onChangeTab('my-loans')}
+                className={navBtnClass(activeTab === 'my-loans')}
+              >
+                <ClipboardList className="w-4 h-4" />
+                <span>Pinjaman Saya</span>
+              </button>
+            </>
+          ) : (
             <button
               type="button"
               onClick={() => onChangeTab('admin')}
@@ -72,19 +74,21 @@ export default function Navbar({
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onOpenCart}
-            className="min-h-[44px] px-3.5 py-2 rounded-lg border border-border bg-surface hover:bg-subtle text-ink text-sm font-medium inline-flex items-center gap-2"
-          >
-            <ShoppingBag className="w-4 h-4 text-pine" />
-            <span>Keranjang</span>
-            {cartCount > 0 && (
-              <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-pine text-white">
-                {cartCount}
-              </span>
-            )}
-          </button>
+          {user.role === 'member' && (
+            <button
+              type="button"
+              onClick={onOpenCart}
+              className="min-h-[44px] px-3.5 py-2 rounded-lg border border-border bg-surface hover:bg-subtle text-ink text-sm font-medium inline-flex items-center gap-2"
+            >
+              <ShoppingBag className="w-4 h-4 text-pine" />
+              <span>Keranjang</span>
+              {cartCount > 0 && (
+                <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-pine text-white">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+          )}
 
           <div className="hidden sm:flex flex-col items-end text-right px-2">
             <span className="text-sm font-medium text-ink leading-tight">{user.full_name}</span>
