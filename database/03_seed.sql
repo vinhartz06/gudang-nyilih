@@ -1,10 +1,10 @@
 -- 1. Users
--- default password = password123
+-- default password = password
 INSERT INTO users (nim, full_name, email, password_hash, phone, role) VALUES
-('210001001', 'Admin 1', 'admin1@gmail.com', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', '081234567801', 'admin'),
-('210001002', 'Admin 2', 'admin2@gmail.com', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', '081234567802', 'admin'),
-('220002011', 'Vincent', 'vincent@gmail.com', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', '081234567811', 'member'),
-('220002012', 'Jonathan', 'jonathan@gmail.com', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', '081234567812', 'member');
+('210001001', 'Admin 1', 'admin1@gmail.com', '$2a$10$w3Eq6ZsY9blxV7bebJe40eZstfnXm1eYhIBjlIj67rODHNhh8scQS', '081234567801', 'admin'),
+('210001002', 'Admin 2', 'admin2@gmail.com', '$2a$10$w3Eq6ZsY9blxV7bebJe40eZstfnXm1eYhIBjlIj67rODHNhh8scQS', '081234567802', 'admin'),
+('220002011', 'Vincent', 'vincent@gmail.com', '$2a$10$w3Eq6ZsY9blxV7bebJe40eZstfnXm1eYhIBjlIj67rODHNhh8scQS', '081234567811', 'member'),
+('220002012', 'Jonathan', 'jonathan@gmail.com', '$2a$10$w3Eq6ZsY9blxV7bebJe40eZstfnXm1eYhIBjlIj67rODHNhh8scQS', '081234567812', 'member');
 
 -- 2. Categories
 INSERT INTO categories (category_name, description) VALUES
